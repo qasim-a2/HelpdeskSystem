@@ -1,0 +1,6 @@
+# Compiled class files (rebuilt automatically, so not tracked)
+bin/
+*.class
+
+# macOS system files
+.DS_Store
