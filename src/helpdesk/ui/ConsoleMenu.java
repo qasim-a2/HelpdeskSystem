@@ -20,6 +20,59 @@ public class ConsoleMenu {
         System.out.println("5. Add an internal note to a ticket");
         System.out.println("6. Generate a SLA report");
         System.out.println("7. Exit");
-        
     }
-}
+        // asks user to pick a menu option and returns the number they selected
+        // so rest of meny can decide what to do with it
+        public int readChoice() {
+            System.out.print("Enter your choice:"); 
+            return input.nextInt();
+        }
+
+        // runs the menu, shows options, reads user choice
+        // carries out matching action until user exits
+        public void start () {
+            int choice;
+
+            //do-white because menu shown once
+            // then repeated until user chooses 7 = exit
+            do {
+                displayMenu();
+                choice = readChoice();
+                
+                // next is to direct usert to a selectionl if not on menu, error shows
+                switch (choice) {
+                    case 1:
+                        System.out.println("Log a new ticket: coming soon");
+                        break;
+                    case 2:
+                        System.out.println("View tickets: coming soon");
+                        break;
+                    case 3:
+                        System.out.println("Assign a ticket: coming soon");
+                        break;
+                    case 4:
+                        System.out.println("Update ticket status: coming soon");
+                        break;
+                    case 5:
+                        System.out.println("Add an internal note: coming soon");
+                        break;
+                    case 6:
+                        System.out.println("Reports: coming soon");
+                        break;
+                    case 7:
+                        System.out.println("Exiting Corporate Resources. Goodbye.");
+                        break;
+                    default:
+                        System.out.println("Invalid option. Please choose 1 to 7.");
+                   
+                
+
+
+                    
+            
+                }
+                
+            
+            } while (choice !=7);
+        }
+    }
