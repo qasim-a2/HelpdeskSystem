@@ -1,5 +1,7 @@
 package helpdesk.ui;
 
+import helpdesk.model.Ticket;
+import helpdesk.service.TicketManager;
 import java.util.Scanner;
 
 public class ConsoleMenu {
@@ -7,6 +9,9 @@ public class ConsoleMenu {
     // 1 shared scanner for whole options list created once
     // because input is read every time the option is selected
     private final Scanner input = new Scanner(System.in);
+
+    // one TicketManager for the whole menu so tickets are kept between choice
+    private final TicketManager manager = new TicketManager(50);
 
     // now is the list of options the user can choose after action is complete
     // seperate so text is in one place, loop is short and easy to find/read
@@ -30,7 +35,47 @@ public class ConsoleMenu {
             input.next();
             System.out.print("That's not a number. Please enter 1 to 7: ");
         }
-        return input.nextInt();
+        int choice = input.nextInt();
+        input.nextLine();
+        return choice;
+    }
+
+    // this asks for ticket details, stores and shows new ticket iD
+    public void logTicket() {
+        System.out.print("Customer name: ");
+        String customerName = input.nextLine();
+
+        System.out.print("Description of the issue: ");
+        String description = input.nextLine();
+
+        System.out.print("Priority (Low, Medium, High, Critical): ");
+        String priority = input.nextLine();
+
+        Ticket ticket = manager.addTicket(customerName, description, priority);
+
+        if (ticket == null) {
+            System.out.println("The system is at capacity. Please try again later as no more tickets can be logged.");
+        } else {
+            System.out.println("Ticket " + ticket.getId() + " logged.");
+        }
+    }
+
+    // this shows eevery stores ticket on its own line,
+    // or message if no tickets logged yet 
+    public void viewTickets() {
+        Ticket[] tickets = manager.getAllTickets();
+
+        if (tickets.length == 0) {
+            System.out.println("No tickets logged yet.");
+            return;
+
+        }
+
+        System.out.println("=== All tickets ===");
+        for (int i = 0; i < tickets.length; i++) {
+            Ticket ticket = tickets[i];
+            System.out.println("#" + ticket.getId() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " | " + ticket.getStatus());
+        }
     }
 
     // runs the menu, shows options, reads user choice
@@ -47,10 +92,10 @@ public class ConsoleMenu {
             // next is to direct usert to a selectionl if not on menu, error shows
             switch (choice) {
                 case 1:
-                    System.out.println("Log a new ticket: coming soon");
+                    logTicket();
                     break;
                 case 2:
-                    System.out.println("View tickets: coming soon");
+                    viewTickets();
                     break;
                 case 3:
                     System.out.println("Assign a ticket: coming soon");
