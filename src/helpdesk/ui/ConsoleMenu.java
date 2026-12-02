@@ -77,6 +77,25 @@ public class ConsoleMenu {
             System.out.println("#" + ticket.getId() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " | " + ticket.getStatus());
         }
     }
+// this asks for the ticket id, and finds it to change the satus, if no ticket has the id then it shows a message
+
+    public void updateTicketStatus() {
+        System.out.print("Enter the ticket ID: ");
+        int id = input.nextInt();
+        input.nextLine();
+
+        Ticket ticket = manager.findTicketById(id);
+
+        if (ticket == null) {
+            System.out.println("No ticket found with ID " + id + ".");
+        } else {
+            System.out.print("New status (Open, In Progress, Resolved, Closed): ");
+            String newStatus = input.nextLine();
+            ticket.setStatus(newStatus);
+            System.out.println("Ticket " + ticket.getId() + " updated to " + newStatus + ".");
+        }
+
+    }
 
     // runs the menu, shows options, reads user choice
     // carries out matching action until user exits
@@ -101,7 +120,7 @@ public class ConsoleMenu {
                     System.out.println("Assign a ticket: coming soon");
                     break;
                 case 4:
-                    System.out.println("Update ticket status: coming soon");
+                    updateTicketStatus();
                     break;
                 case 5:
                     System.out.println("Add an internal note: coming soon");
