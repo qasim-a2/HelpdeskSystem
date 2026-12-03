@@ -20,7 +20,7 @@ public class ConsoleMenu {
         System.out.println("=== Corporate Resources ===");
         System.out.println("1. Log a new ticket");
         System.out.println("2. View all tickets / open tickets only");
-        System.out.println("3. Assign a ticket to a technician");
+        System.out.println("3. Assign a ticket to an agent");
         System.out.println("4. Update ticket status");
         System.out.println("5. Add an internal note to a ticket");
         System.out.println("6. Generate a SLA report");
@@ -39,11 +39,12 @@ public class ConsoleMenu {
         input.nextLine();
         return choice;
     }
+
     // This bit shows the question and keeps asking until user types a whole no, if 
     // typing letters would crash system
-    public int readInt(String question){
+    public int readInt(String question) {
         System.out.print(question);
-        while (!input.hasNextInt()){
+        while (!input.hasNextInt()) {
             input.next();
             System.out.print("Please enter a number and try again: ");
         }
@@ -86,7 +87,7 @@ public class ConsoleMenu {
         System.out.println("=== All tickets ===");
         for (int i = 0; i < tickets.length; i++) {
             Ticket ticket = tickets[i];
-            System.out.println("#" + ticket.getId() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " | " + ticket.getStatus());
+            System.out.println("#" + ticket.getId() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " | " + ticket.getStatus() + " | " + ticket.getAgent());
         }
     }
 // this asks for the ticket id, and finds it to change the satus, if no ticket has the id then it shows a message
@@ -105,6 +106,23 @@ public class ConsoleMenu {
             System.out.println("Ticket " + ticket.getId() + " updated to " + newStatus + ".");
         }
 
+    }
+
+    // this asks for ticket iD, finds ticket and assigns agent, shows emssage if no ticket has iD
+    public void assignAgent() {
+        int id = readInt("Please enter the Ticket ID: ");
+
+        Ticket ticket = manager.findTicketbyId(id);
+
+        if (ticket == null) {
+            System.out.println("No ticket found with the entered ID " + id + ".");
+        } else {
+            System.out.print("Agent Name: ");
+            String agentName = input.nextLine();
+            ticket.setAgent(agentName);
+            System.out.println("Ticket " + ticket.getId() + " assigned to " + agentName + ".");
+
+        }
     }
 
     // runs the menu, shows options, reads user choice
@@ -127,7 +145,7 @@ public class ConsoleMenu {
                     viewTickets();
                     break;
                 case 3:
-                    System.out.println("Assign a ticket: coming soon");
+                    assignAgent();
                     break;
                 case 4:
                     updateTicketStatus();
