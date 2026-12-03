@@ -39,6 +39,18 @@ public class ConsoleMenu {
         input.nextLine();
         return choice;
     }
+    // This bit shows the question and keeps asking until user types a whole no, if 
+    // typing letters would crash system
+    public int readInt(String question){
+        System.out.print(question);
+        while (!input.hasNextInt()){
+            input.next();
+            System.out.print("Please enter a number and try again: ");
+        }
+        int number = input.nextInt();
+        input.nextLine();
+        return number;
+    }
 
     // this asks for ticket details, stores and shows new ticket iD
     public void logTicket() {
@@ -80,9 +92,7 @@ public class ConsoleMenu {
 // this asks for the ticket id, and finds it to change the satus, if no ticket has the id then it shows a message
 
     public void updateTicketStatus() {
-        System.out.print("Enter the ticket ID: ");
-        int id = input.nextInt();
-        input.nextLine();
+        int id = readInt("Enter the Ticket ID: ");
 
         Ticket ticket = manager.findTicketById(id);
 
