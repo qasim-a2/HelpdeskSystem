@@ -33,5 +33,21 @@ class TicketTest {
         ticket.setStatus("In Progress");
         assertEquals("In Progress", ticket.getStatus());
     }
+// new ticket should have no assigned agent
+    @Test 
+    void newTicketStartsUnassigned(){
+        Ticket ticket = new Ticket(3, "Sam Ahmed", "Laptop won't power on", "Medium");
+        assertEquals("Unassigned", ticket.getAgent());
+
+    }
+
+// setAgent stores Agent name
+    @Test 
+    void setAgentAssignsAgent(){
+        Ticket ticket = new Ticket(4,"Sam Ahmed","Laptop won't power on","Medium");
+        ticket.setAgent("Michael Jackson");
+        assertEquals("Michael Jackson", ticket.getAgent());
+
+    }
 
 }

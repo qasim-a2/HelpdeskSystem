@@ -10,6 +10,7 @@ public class Ticket {
     private String description;
     private String priority;
     private String status;
+    private String agent;
 
     // New ticket creation. New ticket starts with status "Open"
     public Ticket(int id, String customerName, String description, String priority) {
@@ -18,6 +19,7 @@ public class Ticket {
         this.description = description;
         this.priority = priority;
         this.status = "Open";
+        this.agent = "Unassigned";
 
     }
 
@@ -42,9 +44,17 @@ public class Ticket {
         return status;
     }
 
+    public String getAgent() {
+        return agent;
+    }
+
     // status can be set to whatever option as its being worked on e.g. open, in prog, resolved, closed.)
     // id, customername, ticket description remain fixed once a new ticket is created
     public void setStatus(String status) {
         this.status = status;
     }
+// a agent/tech can be assigned or changed whilst ticket is being worked on
+public void setAgent(String agent){
+    this.agent = agent;
+}
 }
