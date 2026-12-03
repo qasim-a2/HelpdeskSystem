@@ -112,7 +112,7 @@ public class ConsoleMenu {
     public void assignAgent() {
         int id = readInt("Please enter the Ticket ID: ");
 
-        Ticket ticket = manager.findTicketbyId(id);
+        Ticket ticket = manager.findTicketById(id);
 
         if (ticket == null) {
             System.out.println("No ticket found with the entered ID " + id + ".");
