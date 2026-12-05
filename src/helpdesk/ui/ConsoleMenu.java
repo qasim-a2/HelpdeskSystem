@@ -88,6 +88,7 @@ public class ConsoleMenu {
         for (int i = 0; i < tickets.length; i++) {
             Ticket ticket = tickets[i];
             System.out.println("#" + ticket.getId() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " | " + ticket.getStatus() + " | " + ticket.getAgent());
+            System.out.print(ticket.getNotes());
         }
     }
 // this asks for the ticket id, and finds it to change the satus, if no ticket has the id then it shows a message
@@ -124,7 +125,22 @@ public class ConsoleMenu {
 
         }
     }
+    // asks for ticket ID, finds ticket adding note
+    // shows msg if no ticket has same id
+    public void addNoteToTicket(){
+        int id = readInt("Please enter the Ticket ID: ");
 
+        Ticket ticket = manager.findTicketById(id);
+
+        if(ticket == null){
+            System.out.println("No Ticket found with the entered ID " + id + ".");
+        } else {
+            System.out.print("Note: ");
+            String note = input.nextLine();
+            ticket.addNote(note);
+            System.out.println("Note added to Ticket " + ticket.getId() + ".");
+        }
+    }
     // runs the menu, shows options, reads user choice
     // carries out matching action until user exits
     public void start() {
@@ -151,7 +167,7 @@ public class ConsoleMenu {
                     updateTicketStatus();
                     break;
                 case 5:
-                    System.out.println("Add an internal note: coming soon");
+                    addNoteToTicket();
                     break;
                 case 6:
                     System.out.println("Reports: coming soon");
