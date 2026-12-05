@@ -11,6 +11,7 @@ public class Ticket {
     private String priority;
     private String status;
     private String agent;
+    private String notes;
 
     // New ticket creation. New ticket starts with status "Open"
     public Ticket(int id, String customerName, String description, String priority) {
@@ -20,6 +21,7 @@ public class Ticket {
         this.priority = priority;
         this.status = "Open";
         this.agent = "Unassigned";
+        this.notes = "";
 
     }
 
@@ -47,6 +49,17 @@ public class Ticket {
     public String getAgent() {
         return agent;
     }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    // this bit links to get notes, adds a new note line and keeps prev. note
+    public void addNote(String note){
+        notes = notes + "- " + note + "\n";
+        
+    }
+
 
     // status can be set to whatever option as its being worked on e.g. open, in prog, resolved, closed.)
     // id, customername, ticket description remain fixed once a new ticket is created

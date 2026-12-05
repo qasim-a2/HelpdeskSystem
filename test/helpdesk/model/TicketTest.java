@@ -50,4 +50,21 @@ class TicketTest {
 
     }
 
+    // new ticket shoiuld have no notes
+    @Test 
+    void newTicketHasNoNotes(){
+        Ticket ticket = new Ticket(5, "Tasha Green", "VPN failing", "High");
+        assertEquals("", ticket.getNotes());
+    }
+
+    // adding two notes keeps both in order
+    @Test 
+    void addNoteKeepsPreviousNotes(){
+        Ticket ticket = new Ticket(6, "Tasha Green", "VPN failing", "High");
+        ticket.addNote("No answer from user");
+        ticket.addNote("Reset VPN profile");
+        assertEquals("- No answer from user\n- Reset VPN profile\n",ticket.getNotes());
+        
+    }
+
 }
