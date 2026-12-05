@@ -57,7 +57,7 @@ public class Ticket {
     // this bit links to get notes, adds a new note line and keeps prev. note
     public void addNote(String note){
         notes = notes + "- " + note + "\n";
-        
+
     }
 
 
@@ -69,5 +69,23 @@ public class Ticket {
 // a agent/tech can be assigned or changed whilst ticket is being worked on
 public void setAgent(String agent){
     this.agent = agent;
+}
+// type of ticket / subclasses
+public String getType(){
+    return "General";
+}
+
+// target resolution hours, based on prio, SLA times 
+public int getTargetHours(){
+    switch (getPriority()){
+        case "Critical":
+            return 4;
+        case "High":
+            return 8;
+        case "Medium":
+            return 24;
+        default:
+            return 72;
+    }
 }
 }

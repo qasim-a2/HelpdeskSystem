@@ -64,7 +64,16 @@ class TicketTest {
         ticket.addNote("No answer from user");
         ticket.addNote("Reset VPN profile");
         assertEquals("- No answer from user\n- Reset VPN profile\n",ticket.getNotes());
-        
+
+    }
+
+    // Critical ticket has 4 hr target resolution time
+    @Test
+    void criticalTicketHasFourHourTarget(){
+        Ticket ticket = new Ticket(8, "Holly Weaver", "No wifi", "Critical");
+        assertEquals(4, ticket.getTargetHours());
+
+
     }
 
 }
