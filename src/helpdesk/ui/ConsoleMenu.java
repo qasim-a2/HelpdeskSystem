@@ -64,7 +64,19 @@ public class ConsoleMenu {
         System.out.print("Priority (Low, Medium, High, Critical): ");
         String priority = input.nextLine();
 
-        Ticket ticket = manager.addTicket(customerName, description, priority);
+        int type = readInt("Type (1 General, 2 Hardware, 3 Network): ");
+
+        Ticket ticket;
+        if (type == 2) {
+            System.out.print("Asset Tag (e.g. PC-10001): ");
+            String assetTag = input.nextLine();
+            ticket = manager.addHardwareTicket(customerName, description, priority, assetTag);
+        } else if (type == 3) {
+            int usersAffected = readInt("Number of Affected Users: ");
+            ticket = manager.addNetworkTicket(customerName, description, priority, usersAffected);
+        } else {
+            ticket = manager.addTicket(customerName, description, priority);
+        }
 
         if (ticket == null) {
             System.out.println("The system is at capacity. Please try again later as no more tickets can be logged.");
@@ -87,7 +99,7 @@ public class ConsoleMenu {
         System.out.println("=== All tickets ===");
         for (int i = 0; i < tickets.length; i++) {
             Ticket ticket = tickets[i];
-            System.out.println("#" + ticket.getId() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " | " + ticket.getStatus() + " | " + ticket.getAgent());
+            System.out.println("#" + ticket.getId() + " | " + ticket.getType() + " | " + ticket.getCustomerName() + " | " + ticket.getDescription() + " | " + ticket.getPriority() + " (" + ticket.getTargetHours() + "h target) | " + ticket.getStatus() + " | " + ticket.getAgent());
             System.out.print(ticket.getNotes());
         }
     }
@@ -125,14 +137,15 @@ public class ConsoleMenu {
 
         }
     }
+
     // asks for ticket ID, finds ticket adding note
     // shows msg if no ticket has same id
-    public void addNoteToTicket(){
+    public void addNoteToTicket() {
         int id = readInt("Please enter the Ticket ID: ");
 
         Ticket ticket = manager.findTicketById(id);
 
-        if(ticket == null){
+        if (ticket == null) {
             System.out.println("No Ticket found with the entered ID " + id + ".");
         } else {
             System.out.print("Note: ");
@@ -141,6 +154,7 @@ public class ConsoleMenu {
             System.out.println("Note added to Ticket " + ticket.getId() + ".");
         }
     }
+
     // runs the menu, shows options, reads user choice
     // carries out matching action until user exits
     public void start() {
