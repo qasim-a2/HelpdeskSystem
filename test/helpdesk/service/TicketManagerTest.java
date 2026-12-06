@@ -65,4 +65,24 @@ class TicketManagerTest {
 
     }
 
+    // a hardware ticket should be stored with right type and enxt ID
+    @Test
+    void addHardwareTicketStoresHardwareType() {
+        TicketManager manager = new TicketManager(5);
+        manager.addTicket("Dan Taylor", "Printer jammed", "High");
+        Ticket ticket = manager.addHardwareTicket("Ava Brookes", "Screen cracked", "Medium", "PC-10234");
+        assertEquals("Hardware", ticket.getType());
+        assertEquals(2, ticket.getId());
+    }
+
+    // network ticket with 6 affeced users stores as Critical priority
+    @Test
+    void addNetworkTicketStoresNetworkType(){
+        TicketManager manager = new TicketManager(5);
+        Ticket ticket = manager.addNetworkTicket("Harry Adams", "Office wifi down", "Low", 6);
+        assertEquals("Network", manager.findTicketById(1).getType());
+        assertEquals("Critical", ticket.getPriority());
+    }
+
+
 }
