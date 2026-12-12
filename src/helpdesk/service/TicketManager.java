@@ -1,5 +1,6 @@
 package helpdesk.service;
 
+import helpdesk.exception.TicketNotFoundException;
 import helpdesk.model.HardwareTicket;
 import helpdesk.model.NetworkTicket;
 import helpdesk.model.Ticket;
@@ -73,13 +74,13 @@ public class TicketManager {
 
     // this bit looks through the tickets in the stored with a matching iD
     // if no ticket is found with the entered id, returned null
-    public Ticket findTicketById(int id) {
+    public Ticket findTicketById(int id) throws TicketNotFoundException {
         for (int i = 0; i < ticketCount; i++) {
             if (tickets[i].getId() == id) {
                 return tickets[i];
             }
         }
-        return null;
+        throw new TicketNotFoundException("No Ticket found with the entered ID " + id + ".");
     }
 
     // this bit returns a copy containing the only filled slots

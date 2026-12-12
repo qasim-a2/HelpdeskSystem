@@ -1,5 +1,6 @@
 package helpdesk.ui;
 
+import helpdesk.exception.TicketNotFoundException;
 import helpdesk.model.Ticket;
 import helpdesk.service.TicketManager;
 import java.util.Scanner;
@@ -103,55 +104,49 @@ public class ConsoleMenu {
             System.out.print(ticket.getNotes());
         }
     }
-// this asks for the ticket id, and finds it to change the satus, if no ticket has the id then it shows a message
+// this asks for the ticket id, and finds it to change the satus, if no ticket has the id then it shows a  exceptionmessage
 
     public void updateTicketStatus() {
         int id = readInt("Enter the Ticket ID: ");
 
-        Ticket ticket = manager.findTicketById(id);
-
-        if (ticket == null) {
-            System.out.println("No ticket found with ID " + id + ".");
-        } else {
-            System.out.print("New status (Open, In Progress, Resolved, Closed): ");
-            String newStatus = input.nextLine();
-            ticket.setStatus(newStatus);
-            System.out.println("Ticket " + ticket.getId() + " updated to " + newStatus + ".");
-        }
+       try {Ticket ticket = manager.findTicketById(id);
+        System.out.print("New status (Open, In Progress, Resolved, Closed): ");
+        String newStatus = input.nextLine();
+        ticket.setStatus(newStatus);
+        System.out.println("Ticket " + ticket.getId() + " updated to " + newStatus + ".");
+       } catch (TicketNotFoundException e){
+        System.out.println(e.getMessage());
+       }
 
     }
 
-    // this asks for ticket iD, finds ticket and assigns agent, shows emssage if no ticket has iD
+    // asks for ticket id finds and assigns an agent
     public void assignAgent() {
         int id = readInt("Please enter the Ticket ID: ");
 
-        Ticket ticket = manager.findTicketById(id);
-
-        if (ticket == null) {
-            System.out.println("No ticket found with the entered ID " + id + ".");
-        } else {
+        try {
+            Ticket ticket = manager.findTicketById(id);
             System.out.print("Agent Name: ");
             String agentName = input.nextLine();
             ticket.setAgent(agentName);
             System.out.println("Ticket " + ticket.getId() + " assigned to " + agentName + ".");
-
+            } catch (TicketNotFoundException e){
+        System.out.println(e.getMessage());
         }
     }
 
-    // asks for ticket ID, finds ticket adding note
-    // shows msg if no ticket has same id
-    public void addNoteToTicket() {
+    // asks for ticket id finds and adds note
+    public void addNoteToTicket(){
         int id = readInt("Please enter the Ticket ID: ");
 
-        Ticket ticket = manager.findTicketById(id);
-
-        if (ticket == null) {
-            System.out.println("No Ticket found with the entered ID " + id + ".");
-        } else {
+        try {
+            Ticket ticket = manager.findTicketById(id);
             System.out.print("Note: ");
             String note = input.nextLine();
             ticket.addNote(note);
             System.out.println("Note added to Ticket " + ticket.getId() + ".");
+            } catch (TicketNotFoundException e){
+        System.out.println(e.getMessage());
         }
     }
 

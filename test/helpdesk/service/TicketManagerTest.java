@@ -2,9 +2,11 @@ package helpdesk.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import helpdesk.exception.TicketNotFoundException;
 import helpdesk.model.Ticket;
 
 // this checks the ticket manager class and checks the tickets are stored in the array
@@ -40,7 +42,7 @@ class TicketManagerTest {
 
     // searching id returns the ticket (only if it exsts)
     @Test
-    void findTicketIdFindsExistingTicket() {
+    void findTicketIdFindsExistingTicket() throws TicketNotFoundException {
         TicketManager manager = new TicketManager(5);
         manager.addTicket("Dan Taylor", "Printer jammed", "High");
         manager.addTicket("Ben Khan", "Cannot log into Outlook", "Medium");
@@ -48,12 +50,12 @@ class TicketManagerTest {
         assertEquals("Ben Khan", found.getCustomerName());
     }
 
-    // this test searches id and if it deosnt exist then null is returned
+    // this test searches id and if it deosnt exist then ticketnotfoundexceptio
     @Test
-    void findTicketByIdReturnsNullWhenMissing() {
+    void findTicketByIdThrowsWhenMissing() {
         TicketManager manager = new TicketManager(5);
         manager.addTicket("Dan Taylor", "Printer jammed", "High");
-        assertNull(manager.findTicketById(99));
+        assertThrows(TicketNotFoundException.class, () -> manager.findTicketById(99));
     }
 
     // Capacity is one ticket at a time, second add should fail and returns null
@@ -77,12 +79,11 @@ class TicketManagerTest {
 
     // network ticket with 6 affeced users stores as Critical priority
     @Test
-    void addNetworkTicketStoresNetworkType(){
+    void addNetworkTicketStoresNetworkType() throws TicketNotFoundException {
         TicketManager manager = new TicketManager(5);
         Ticket ticket = manager.addNetworkTicket("Harry Adams", "Office wifi down", "Low", 6);
         assertEquals("Network", manager.findTicketById(1).getType());
         assertEquals("Critical", ticket.getPriority());
     }
-
 
 }
