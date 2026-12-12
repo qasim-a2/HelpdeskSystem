@@ -1,8 +1,11 @@
 package helpdesk.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+
+import helpdesk.exception.InvalidStatusException;
 
 // this unit tests for the class of the ticket. checking if the ticket stores its details
 // also checks if status can be changed
@@ -28,7 +31,7 @@ class TicketTest {
 
 // setStatus should be changing the status to the new value
     @Test
-    void setStatusChangesStatus() {
+    void setStatusChangesStatus() throws InvalidStatusException {
         Ticket ticket = new Ticket(2, "Alex Lee", "Monitor flickering and not working", "Low");
         ticket.setStatus("In Progress");
         assertEquals("In Progress", ticket.getStatus());
@@ -74,6 +77,23 @@ class TicketTest {
         assertEquals(4, ticket.getTargetHours());
 
 
+    }
+
+    // madeup status is rejected and status sytays the same
+    @Test
+    void invalidStatusIsRejected(){
+        Ticket ticket = new Ticket(1, "Dan Taylor", "Printer jammed", "High");
+        assertThrows(InvalidStatusException.class, () -> ticket.setStatus("Apple")); 
+        assertEquals("Open", ticket.getStatus());
+    }
+
+    // once a ticket is closed it cant be reopened
+    @Test 
+    void closedTicketCannotBeReopened() throws InvalidStatusException{
+        Ticket ticket = new Ticket(1, "Dan Taylor", "Printer jammed", "High");
+        ticket.setStatus("Closed");
+        assertThrows(InvalidStatusException.class, () -> ticket.setStatus("Open"));
+        assertEquals("Closed", ticket.getStatus());
     }
 
 }

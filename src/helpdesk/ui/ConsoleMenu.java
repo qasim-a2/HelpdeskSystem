@@ -1,5 +1,6 @@
 package helpdesk.ui;
 
+import helpdesk.exception.InvalidStatusException;
 import helpdesk.exception.TicketNotFoundException;
 import helpdesk.model.Ticket;
 import helpdesk.service.TicketManager;
@@ -109,14 +110,17 @@ public class ConsoleMenu {
     public void updateTicketStatus() {
         int id = readInt("Enter the Ticket ID: ");
 
-       try {Ticket ticket = manager.findTicketById(id);
-        System.out.print("New status (Open, In Progress, Resolved, Closed): ");
-        String newStatus = input.nextLine();
-        ticket.setStatus(newStatus);
-        System.out.println("Ticket " + ticket.getId() + " updated to " + newStatus + ".");
-       } catch (TicketNotFoundException e){
-        System.out.println(e.getMessage());
-       }
+        try {
+            Ticket ticket = manager.findTicketById(id);
+            System.out.print("New status (Open, In Progress, Resolved, Closed): ");
+            String newStatus = input.nextLine();
+            ticket.setStatus(newStatus);
+            System.out.println("Ticket " + ticket.getId() + " updated to " + newStatus + ".");
+        } catch (TicketNotFoundException e) {
+            System.out.println(e.getMessage());
+        } catch (InvalidStatusException e) {
+            System.out.println(e.getMessage());
+        }
 
     }
 
@@ -130,13 +134,13 @@ public class ConsoleMenu {
             String agentName = input.nextLine();
             ticket.setAgent(agentName);
             System.out.println("Ticket " + ticket.getId() + " assigned to " + agentName + ".");
-            } catch (TicketNotFoundException e){
-        System.out.println(e.getMessage());
+        } catch (TicketNotFoundException e) {
+            System.out.println(e.getMessage());
         }
     }
 
     // asks for ticket id finds and adds note
-    public void addNoteToTicket(){
+    public void addNoteToTicket() {
         int id = readInt("Please enter the Ticket ID: ");
 
         try {
@@ -145,8 +149,8 @@ public class ConsoleMenu {
             String note = input.nextLine();
             ticket.addNote(note);
             System.out.println("Note added to Ticket " + ticket.getId() + ".");
-            } catch (TicketNotFoundException e){
-        System.out.println(e.getMessage());
+        } catch (TicketNotFoundException e) {
+            System.out.println(e.getMessage());
         }
     }
 
