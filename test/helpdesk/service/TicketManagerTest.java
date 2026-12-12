@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import helpdesk.exception.InvalidStatusException;
 import helpdesk.exception.TicketNotFoundException;
 import helpdesk.model.Ticket;
 
@@ -84,6 +85,31 @@ class TicketManagerTest {
         Ticket ticket = manager.addNetworkTicket("Harry Adams", "Office wifi down", "Low", 6);
         assertEquals("Network", manager.findTicketById(1).getType());
         assertEquals("Critical", ticket.getPriority());
+    }
+
+    // counts only ticket with matching statuses
+    @Test 
+    void countByStatusCountsMatchingTickets() throws TicketNotFoundException, InvalidStatusException {
+        TicketManager manager = new TicketManager(5);
+        manager.addTicket("Dan Taylor", "Printer jammed", "High");
+        manager.addTicket("Ben Khan", "Cannot log into Outlook", "Medium");
+        manager.findTicketById(1).setStatus("Resolved");
+        assertEquals(1, manager.countByStatus("Open"));
+        assertEquals(1, manager.countByStatus("Resolved"));
+        assertEquals(0, manager.countByStatus("Closed"));
+
+    }
+
+    // network ticket with 6 users counts as Critical, even if priority was logged as low
+    @Test 
+    void countByPriorityCountsNetworkTicketAsCritical(){
+        TicketManager manager = new TicketManager(5);
+        manager.addTicket("Dan Taylor", "Printer jammed","Critical");
+        manager.addNetworkTicket("Harry Adams", "Office wifi down", "Low", 6);
+        manager.addTicket("Ben Khan", "Cannot log into Outlook","Medium");
+        assertEquals(2, manager.countByPriority("Critical"));
+        assertEquals(1, manager.countByPriority("Medium"));
+
     }
 
 }

@@ -6,7 +6,6 @@ import helpdesk.model.NetworkTicket;
 import helpdesk.model.Ticket;
 import java.util.Arrays;
 
-
 // this bit stores and manages all helpdesk tickets
 // it keeps the rules for adding and finidn gtickets out of the menu 
 // so that the bit can be tested without typing anything in
@@ -29,24 +28,24 @@ public class TicketManager {
     }
 
     // creates a general ticket and stores; returns null if array is full
-    public Ticket addTicket(String customerName, String description, String priority){
-        if (isFull()){
+    public Ticket addTicket(String customerName, String description, String priority) {
+        if (isFull()) {
             return null;
         }
         return store(new Ticket(nextId, customerName, description, priority));
     }
 
     // creates hardware ticket with asset tag and stores
-    public Ticket addHardwareTicket(String customerName, String description, String priority, String assetTag){
-        if (isFull()){
+    public Ticket addHardwareTicket(String customerName, String description, String priority, String assetTag) {
+        if (isFull()) {
             return null;
         }
         return store(new HardwareTicket(nextId, customerName, description, priority, assetTag));
     }
-    
+
     //creates network ticket, number of users affected and stores
     public Ticket addNetworkTicket(String customerName, String description, String priority, int usersAffected) {
-        if (isFull()){
+        if (isFull()) {
             return null;
         }
         return store(new NetworkTicket(nextId, customerName, description, priority, usersAffected));
@@ -54,7 +53,7 @@ public class TicketManager {
 
     // puts any type of ticket in next free slot and moves id counter on
     // private ticket because only this class should chnage array
-    private Ticket store(Ticket ticket){
+    private Ticket store(Ticket ticket) {
         tickets[ticketCount] = ticket;
         ticketCount++;
         nextId++;
@@ -87,6 +86,29 @@ public class TicketManager {
     // so callers can't change the managers own array
     public Ticket[] getAllTickets() {
         return Arrays.copyOf(tickets, ticketCount);
+
+    }
+
+    // counts how many tickets have given status
+    public int countByStatus(String status) {
+        int count = 0;
+        for (int i = 0; i < ticketCount; i++) {
+            if (tickets[i].getStatus().equals(status)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // counts how many tickets have given priority
+    public int countByPriority(String priority) {
+        int count = 0;
+        for (int i = 0; i < ticketCount; i++) {
+            if (tickets[i].getPriority().equals(priority)) {
+                count++;
+            }
+        }
+        return count;
 
     }
 

@@ -154,6 +154,39 @@ public class ConsoleMenu {
         }
     }
 
+    // prints summary: totals by statsu and priority; plus urgent stickets sitll open.
+    public void showReport(){
+        System.out.println("=== SLA Report ===");
+        System.out.println("Total Tickets: " + manager.getTicketCount());
+
+        String[] statuses = {"Open", "In Progress", "Resolved", "Closed"};
+        System.out.println("By Status:");
+        for (String status : statuses) {
+            System.out.println(" " + status ": " + manager.countByStatus(status));
+        }
+
+        String[] priorities = {"Critical", "High", "Medium", "Low"};
+        System.out.println("By Priority:");
+        for (String priority : priorities){
+            System.out.println(" " + priority + ": " + manager.countByPriority(priority));
+        }
+
+        System.out.println("Urgent Tickets Open (Critical/High):"); 
+        Ticket[] tickets = manager.getAllTickets();
+        int urgent = 0;
+        for (Ticket ticket : tickets) {
+            boolean isUrgent = ticket.getPriority().equals("Critical") || ticket.getPriority().equals("High");
+            boolean isDone = ticket.getStatus().equals("Resolved") || ticket.getStatus().equals("Closed");
+            if (isUrgent && !isDone) {
+                System.out.println(" #" + ticket.getId() + " " + ticket.getDescription() + " (" + ticket.getPriority() + ", " + ticket.getTargetHours() + "h target)");
+                urgent++;
+            }
+        }
+        if (urgent == 0) {
+            System.out.println("  None");
+        }
+    }
+
     // runs the menu, shows options, reads user choice
     // carries out matching action until user exits
     public void start() {
@@ -183,7 +216,7 @@ public class ConsoleMenu {
                     addNoteToTicket();
                     break;
                 case 6:
-                    System.out.println("Reports: coming soon");
+                    showReport();
                     break;
                 case 7:
                     System.out.println("Exiting Corporate Resources. Goodbye.");
