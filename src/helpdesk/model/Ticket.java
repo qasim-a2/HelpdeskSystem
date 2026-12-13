@@ -73,18 +73,18 @@ public class Ticket {
         }
         status = newStatus;
     }
-
-// a agent/tech can be assigned or changed whilst ticket is being worked on
+    
+    // a agent/tech can be assigned or changed whilst ticket is being worked on
     public void setAgent(String agent) {
         this.agent = agent;
     }
-// type of ticket / subclasses
+    // type of ticket / subclasses
 
     public String getType() {
         return "General";
     }
 
-// target resolution hours, based on prio, SLA times 
+    // target resolution hours, based on prio, SLA times 
     public int getTargetHours() {
         switch (getPriority()) {
             case "Critical":

@@ -88,7 +88,7 @@ class TicketManagerTest {
     }
 
     // counts only ticket with matching statuses
-    @Test 
+    @Test
     void countByStatusCountsMatchingTickets() throws TicketNotFoundException, InvalidStatusException {
         TicketManager manager = new TicketManager(5);
         manager.addTicket("Dan Taylor", "Printer jammed", "High");
@@ -101,12 +101,12 @@ class TicketManagerTest {
     }
 
     // network ticket with 6 users counts as Critical, even if priority was logged as low
-    @Test 
-    void countByPriorityCountsNetworkTicketAsCritical(){
+    @Test
+    void countByPriorityCountsNetworkTicketAsCritical() {
         TicketManager manager = new TicketManager(5);
-        manager.addTicket("Dan Taylor", "Printer jammed","Critical");
+        manager.addTicket("Dan Taylor", "Printer jammed", "Critical");
         manager.addNetworkTicket("Harry Adams", "Office wifi down", "Low", 6);
-        manager.addTicket("Ben Khan", "Cannot log into Outlook","Medium");
+        manager.addTicket("Ben Khan", "Cannot log into Outlook", "Medium");
         assertEquals(2, manager.countByPriority("Critical"));
         assertEquals(1, manager.countByPriority("Medium"));
 
